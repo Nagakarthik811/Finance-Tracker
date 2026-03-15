@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - Finance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <nav class="navbar">
+      <div class="navbar-brand">Finance Tracker</div>
+      <ul class="navbar-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="expenses.html">Expenses</a></li>
+        <li><a href="income.html">Income</a></li>
+        <li><a href="budget.html">Budget</a></li>
+        <li><a href="transactions.html" class="active">Transactions</a></li>
+      </ul>
+      <div class="navbar-right">
+        <span id="user-name"></span>
+        <button class="btn btn-small" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <h1>Transaction History</h1>
+
+      <!-- Filters -->
+      <div class="card">
+        <h2>Filter Transactions</h2>
+        <div class="filter-section">
+          <input type="text" id="search-transactions" placeholder="Search transactions..." class="search-input">
+          
+          <select id="filter-type" class="filter-select">
+            <option value="">All Types</option>
+            <option value="expense">Expenses</option>
+            <option value="income">Income</option>
+          </select>
+
+          <select id="filter-category" class="filter-select">
+            <option value="">All Categories</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Dining Out">Dining Out</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <div class="date-range">
+            <label for="filter-start-date">From:</label>
+            <input type="date" id="filter-start-date">
+            <label for="filter-end-date">To:</label>
+            <input type="date" id="filter-end-date">
+          </div>
+
+          <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+        </div>
+      </div>
+
+      <!-- Transactions Table -->
+      <div class="card">
+        <h2>All Transactions</h2>
+        <table id="all-transactions" class="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

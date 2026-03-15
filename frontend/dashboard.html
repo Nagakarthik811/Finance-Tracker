@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Finance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <nav class="navbar">
+      <div class="navbar-brand">Finance Tracker</div>
+      <ul class="navbar-menu">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="expenses.html">Expenses</a></li>
+        <li><a href="income.html">Income</a></li>
+        <li><a href="budget.html">Budget</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+      </ul>
+      <div class="navbar-right">
+        <span id="user-name"></span>
+        <button class="btn btn-small" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <h1>Dashboard</h1>
+      
+      <div class="dashboard-grid">
+        <!-- Summary Cards -->
+        <div class="card">
+          <h3>Total Income</h3>
+          <p class="summary-amount" id="total-income">$0.00</p>
+        </div>
+        
+        <div class="card">
+          <h3>Total Expenses</h3>
+          <p class="summary-amount" id="total-expenses">$0.00</p>
+        </div>
+        
+        <div class="card">
+          <h3>Balance</h3>
+          <p class="summary-amount" id="balance">$0.00</p>
+        </div>
+        
+        <div class="card">
+          <h3>This Month Income</h3>
+          <p class="summary-amount" id="monthly-income">$0.00</p>
+        </div>
+        
+        <div class="card">
+          <h3>This Month Expenses</h3>
+          <p class="summary-amount" id="monthly-expenses">$0.00</p>
+        </div>
+        
+        <div class="card">
+          <h3>Monthly Balance</h3>
+          <p class="summary-amount" id="monthly-balance">$0.00</p>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="recent-section">
+        <h2>Recent Transactions</h2>
+        <table id="recent-transactions" class="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Budget Overview -->
+      <div class="budget-section">
+        <h2>Budget Overview (This Month)</h2>
+        <div id="budget-overview" class="budget-cards">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
